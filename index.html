@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Point Click</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Inter para um visual moderno -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Tone.js PRECISA ser carregado ANTES do seu script.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.min.js"></script>
+</head>
+<body>
+
+    <!-- START MENU: Tela inicial do jogo -->
+    <div id="start-menu">
+        <div class="main-menu-content">
+            <h1>Project Point Click</h1>
+            <div class="menu-buttons">
+                <button id="start-button">Começar</button>
+                <button id="options-button">Opções</button>
+                <button id="instructions-button">Instruções</button>
+            </div>
+        </div>
+        
+        <div class="scores-container">
+            <hr>
+            <h2>Últimas Pontuações</h2>
+            <ol id="high-scores-list"></ol>
+        </div>
+
+        <!-- INSTRUCTIONS MODAL: Janela de instruções (escondida por padrão) -->
+        <div id="instructions-modal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <span class="close-button close-instructions-button">&times;</span>
+                <h3>Instruções do Jogo</h3>
+                <p>Bem-vindo ao Project Point Click!</p>
+                <p>O objetivo é mover o cursor sobre o círculo que aparece na tela. Cada vez que o cursor passar por cima, sua pontuação aumenta e o círculo muda de lugar.</p>
+                <p>Você tem 10 segundos para fazer a maior pontuação possível.</p>
+                <p>Obrigado por jogar este projeto!</p>
+            </div>
+        </div>
+
+        <!-- OPTIONS MODAL: Janela de opções (escondida por padrão) -->
+        <div id="options-modal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <span class="close-button close-options-button">&times;</span>
+                <h3>Opções do Jogo</h3>
+                <div class="option-group">
+                    <p>Dificuldade:</p>
+                    <label>
+                        <input type="radio" name="difficulty" value="easy" id="difficulty-easy"> Fácil
+                    </label>
+                    <label>
+                        <input type="radio" name="difficulty" value="medium" id="difficulty-medium"> Médio
+                    </label>
+                    <label>
+                        <input type="radio" name="difficulty" value="hard" id="difficulty-hard"> Difícil
+                    </label>
+                </div>
+                <div class="option-group">
+                    <p>Personagem:</p>
+                    <label>
+                        <input type="radio" name="character" value="fairy" id="character-fairy"> 🧚‍♀️ Fadinha
+                    </label>
+                    <label>
+                        <input type="radio" name="character" value="ghost" id="character-ghost"> 👻 Fantasminha
+                    </label>
+                    <label>
+                        <input type="radio" name="character" value="teacher" id="character-teacher"> Teacher
+                    </label>
+                    <p id="custom-character-warning" class="warning-message" style="display: none;">
+                        Esta opção não contempla mudança de cor e nem modo daltonismo.
+                    </p>
+                </div>
+                <div class="option-group">
+                    <label>
+                        <input type="checkbox" id="colorblind-mode-toggle"> Modo Daltonismo
+                    </label>
+                </div>
+                <div class="option-group"> <!-- Novo grupo para a opção de música -->
+                    <label>
+                        <input type="checkbox" id="mute-music-toggle"> Música: Mudo
+                    </label>
+                </div>
+                <div class="button-group">
+                    <button id="save-options-button" class="action-button">Salvar</button>
+                    <button id="clear-scores-button" class="action-button">Zerar Placar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- GAME AREA: Área do jogo (escondida por padrão) -->
+    <div id="game-area" style="display: none;">
+        <!-- Placar do Jogo durante a partida -->
+        <div class="score-container">
+            <p>Jogador: <span id="player-name"></span></p>
+            <p>Pontuação: <span id="score">0</span></p>
+            <p>Tempo: <span id="time">0</span></p>
+        </div>
+        
+        <!-- Contêiner principal onde o personagem se move -->
+        <div id="game-container"></div>
+    
+        <!-- Mensagem de Fim de Jogo e botões de ação -->
+        <div id="game-end-message" style="display: none; text-align: center;">
+            <h2>Fim de Jogo!</h2>
+            <p>Sua pontuação final foi: <span id="final-score">0</span></p>
+            <button id="play-again-button">Jogar Novamente</button>
+            <button id="restart-button">Reiniciar Jogo</button>
+            <button id="back-to-menu-button">Voltar ao Menu</button> 
+        </div>
+    </div>
+
+    <!-- COUNTDOWN OVERLAY: Tela de contagem regressiva (escondida por padrão) -->
+    <div id="countdown-overlay" style="display: none;">
+        <h1 id="countdown-number">3</h1>
+    </div>
+
+    <!-- Script JavaScript do seu jogo -->
+    <script src="script.js"></script>
+</body>
+</html>

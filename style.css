@@ -1,0 +1,358 @@
+/* Estilos globais e de corpo */
+body {
+    margin: 0;
+    background-color: black; /* Fundo preto para a página toda */
+    color: white; /* Texto padrão branco */
+    font-family: 'Inter', sans-serif; /* Usando a fonte Inter para um visual moderno */
+    min-height: 100vh; /* Garante que o corpo ocupe a altura total da tela */
+    overflow: hidden; /* Evita barras de rolagem indesejadas */
+    display: flex; /* Para centralizar o conteúdo do menu/jogo */
+    justify-content: center;
+    align-items: center;
+}
+
+/* --- Estilos do Menu Inicial (#start-menu) --- */
+#start-menu {
+    display: flex;
+    flex-direction: row; /* Alinha o menu e o placar lado a lado */
+    align-items: center; /* Centraliza o conteúdo verticalmente */
+    justify-content: center;
+    gap: 50px; /* Espaço entre o menu principal e o placar */
+    padding: 20px;
+    width: 100%; /* Ocupa toda a largura */
+    max-width: 1100px; /* Largura máxima para telas maiores */
+    height: 100vh; /* Faz com que o menu ocupe a altura total da tela */
+    position: relative;
+}
+
+.main-menu-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex: 1; /* Ocupa o espaço disponível */
+    max-width: 600px;
+    height: 100%;
+}
+
+.scores-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    flex: 0.3; /* Ajustado para ser menor */
+    max-width: 250px; /* Largura máxima para a "tabela pequena" */
+    padding: 15px; /* Adicionado padding para o container */
+    background-color: #222; /* Fundo escuro para o placar */
+    border-radius: 8px; /* Bordas arredondadas */
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+}
+
+#start-menu h1 {
+    color: red; /* Título em vermelho */
+    font-size: 4em; /* Tamanho grande para o título principal */
+    margin-bottom: 40px;
+    text-shadow: 2px 2px 5px rgba(0,0,0,0.5); /* Sombra sutil para o título */
+}
+
+.menu-buttons {
+    display: flex;
+    flex-direction: column; /* Empilha os botões verticalmente (bom para mobile) */
+    gap: 15px; /* Espaço entre os botões */
+    margin-bottom: 30px;
+}
+
+/* Estilo comum para todos os botões do menu e fim de jogo */
+.menu-buttons button,
+#game-end-message button,
+.action-button { /* Adicionado .action-button para o botão de salvar */
+    font-size: 1.5em;
+    padding: 15px 40px;
+    border-radius: 10px; /* Bordas mais arredondadas */
+    border: 2px solid #555; /* Borda sutil */
+    background-color: #333; /* Fundo escuro para os botões */
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease; /* Transição suave para efeitos de hover */
+    box-shadow: 3px 3px 8px rgba(0,0,0,0.5); /* Sombra para os botões */
+}
+
+.menu-buttons button:hover,
+#game-end-message button:hover,
+.action-button:hover {
+    background-color: #555; /* Fundo mais claro no hover */
+    border-color: red; /* Borda vermelha no hover */
+    transform: translateY(-2px); /* Efeito de "levantar" no hover */
+    box-shadow: 5px 5px 10px rgba(0,0,0,0.7);
+}
+
+/* --- Estilos dos Modais (Instruções e Opções) --- */
+.modal {
+    position: fixed; /* Fixa o modal na tela */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8); /* Overlay escuro semi-transparente */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000; /* Garante que o modal esteja acima de outros elementos */
+}
+
+.modal-content {
+    background-color: #222; /* Fundo escuro para o conteúdo do modal */
+    color: white;
+    padding: 30px;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 650px; /* Largura máxima do modal */
+    position: relative;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.7);
+    text-align: left;
+}
+
+.modal-content h3 {
+    text-align: center;
+    color: red; /* Título do modal em vermelho */
+    margin-bottom: 20px;
+}
+
+.modal-content p {
+    margin-bottom: 10px;
+    line-height: 1.6; /* Espaçamento entre linhas para melhor leitura */
+}
+
+.close-button {
+    color: #bbb;
+    position: absolute;
+    top: 15px;
+    right: 25px;
+    font-size: 30px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.close-button:hover,
+.close-button:focus {
+    color: red; /* Cor vermelha no hover do botão de fechar */
+}
+
+/* Estilos específicos para grupos de opções (ex: Dificuldade) */
+.option-group {
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.option-group p {
+    font-size: 1.2em;
+    margin-bottom: 10px;
+}
+
+.option-group label {
+    margin: 0 10px;
+    font-size: 1.1em;
+    cursor: pointer;
+    display: inline-flex; /* Permite alinhamento com o checkbox */
+    align-items: center;
+}
+
+.option-group input[type="radio"],
+.option-group input[type="checkbox"] {
+    margin-right: 5px;
+    cursor: pointer;
+    transform: scale(1.2); /* Aumenta o tamanho dos inputs */
+}
+
+/* Estilo para a mensagem de aviso (ex: modo daltonismo desativado) */
+.warning-message {
+    font-size: 0.9em;
+    color: orange; /* Cor de aviso */
+    margin-top: 10px;
+    font-style: italic;
+}
+
+/* Estilo para o grupo de botões dentro do modal */
+.button-group {
+    display: flex;
+    justify-content: center;
+    gap: 15px; /* Espaço entre os botões */
+    margin-top: 25px;
+}
+
+/* --- Estilos da Lista de Pontuações (no Menu Inicial) --- */
+.scores-container hr {
+    width: 80%;
+    border-color: #444;
+    margin: 15px 0; /* Margem ajustada */
+}
+
+.scores-container h2 {
+    color: #ccc;
+    margin-bottom: 15px;
+    font-size: 12px; /* Tamanho da fonte para "Últimas Pontuações" */
+}
+
+#high-scores-list {
+    list-style-type: none;
+    padding: 0;
+    text-align: center;
+    width: 100%;
+}
+
+#high-scores-list li {
+    padding: 5px 0; /* Padding ajustado */
+    border-bottom: 1px solid #444;
+    font-size: 10px; /* Tamanho da fonte para os scores */
+    display: flex;
+    justify-content: space-between; /* Alinha nome e pontuação em lados opostos */
+    align-items: center;
+}
+
+#high-scores-list li:last-child {
+    border-bottom: none; /* Remove a borda do último item */
+}
+
+/* --- Estilos da Área do Jogo (#game-area) --- */
+#game-area {
+    display: flex; /* Usa flexbox para organizar o conteúdo verticalmente */
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    width: 100%;
+    max-width: 800px;
+    height: 100vh; /* Garante que a área do jogo ocupe a altura total da tela */
+}
+
+.score-container {
+    background-color: #222;
+    padding: 15px 30px;
+    border-radius: 8px;
+    margin-bottom: 30px;
+    display: flex; /* Organiza os elementos de pontuação horizontalmente */
+    gap: 20px; /* Espaço entre os itens de pontuação */
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+}
+
+.score-container p {
+    margin: 0;
+    font-size: 1.3em;
+}
+
+#game-container {
+    position: relative;
+    width: 100%; /* Largura responsiva */
+    max-width: 700px; /* Largura máxima */
+    aspect-ratio: 4/3; /* Mantém a proporção 4:3 */
+    border: 3px solid #555;
+    background-color: #1a1a1a;
+    border-radius: 12px; /* Cantos arredondados */
+    overflow: hidden; /* Garante que o botão não saia da área */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+    margin-bottom: 30px;
+}
+
+/* Estilos para o container do personagem (que se move) */
+.game-character {
+    position: absolute;
+    display: flex; /* Para centralizar a imagem/emoji dentro do container */
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%; /* Mantém o formato circular para a área de acerto */
+    cursor: pointer;
+    transition: all 0.1s ease-out; /* Movimento suave */
+    box-shadow: 0 0 15px rgba(255,0,255,0.7); /* Efeito de brilho */
+    font-size: 2em; /* Tamanho padrão para emojis */
+}
+
+/* Estilos para a imagem do personagem dentro do container */
+.game-character img {
+    max-width: 100%; /* Garante que a imagem não ultrapasse o container */
+    max-height: 100%;
+    object-fit: contain; /* Ajusta a imagem sem distorcer */
+}
+
+
+#game-end-message {
+    margin-top: 20px;
+    background-color: #222;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+}
+
+#game-end-message h2 {
+    color: red;
+    margin-bottom: 10px;
+}
+
+#game-end-message p {
+    margin-bottom: 15px;
+    font-size: 1.1em;
+}
+
+/* Estilos para a tela de contagem regressiva */
+#countdown-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7); /* Fundo escuro transparente */
+    display: none; /* Escondido por padrão */
+    justify-content: center;
+    align-items: center;
+    z-index: 2000; /* Garante que fique por cima de tudo */
+}
+
+#countdown-overlay h1 {
+    font-size: 10em;
+    color: red;
+    animation: pulse 1s infinite alternate; /* Efeito de pulso para o número */
+}
+
+/* Animação de pulso para o número da contagem */
+@keyframes pulse {
+    from {
+        transform: scale(0.9);
+        opacity: 0.8;
+    }
+    to {
+        transform: scale(1.1);
+        opacity: 1;
+    }
+}
+
+
+/* Media Queries para responsividade */
+@media (max-width: 900px) {
+    #start-menu {
+        flex-direction: column; /* Em telas menores, o layout volta a ser vertical */
+        align-items: center;
+        gap: 20px; /* Reduz o espaço */
+    }
+    .main-menu-content,
+    .scores-container {
+        max-width: 100%; /* Permite que ocupem a largura total */
+    }
+    #start-menu h1 {
+        font-size: 2.5em;
+    }
+    .menu-buttons button,
+    #game-end-message button {
+        font-size: 1.2em;
+        padding: 12px 25px;
+    }
+    .score-container {
+        flex-direction: column; /* Empilha o placar verticalmente em telas menores */
+        gap: 10px;
+    }
+    #game-container {
+        height: 300px; /* Ajusta a altura do contêiner do jogo */
+    }
+    .modal-content {
+        padding: 20px;
+    }
+}
